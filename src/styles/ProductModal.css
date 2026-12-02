@@ -36,7 +36,16 @@
 
 .modal-image {
   aspect-ratio: 4 / 3;
+  overflow: hidden;
   background: var(--color-sub);
+}
+
+/* 상품 사진: 상자를 꽉 채우고 찌그러지지 않게 잘라 맞춘다 */
+.modal-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .modal-body {

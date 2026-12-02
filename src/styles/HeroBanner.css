@@ -6,12 +6,15 @@
   min-height: 60vh;
   display: flex;
   align-items: center;
-  /* 왼쪽 위 선로 회색에서 오른쪽 아래 배경색으로 부드럽게 */
-  background: linear-gradient(
-    135deg,
-    var(--color-sub) 0%,
-    var(--color-bg) 100%
-  );
+  /* 배경 사진(--hero-image, HeroBanner.jsx 에서 넣음) 위에 어두운 막을 얹어 글자가 잘 읽히게 한다.
+     cover: 영역을 꽉 채우고 찌그러지지 않게 잘라 맞춘다. 사진을 못 불러오면 선로 회색 바탕 */
+  background-color: var(--color-sub);
+  background-image:
+    linear-gradient(var(--color-overlay), var(--color-overlay)),
+    var(--hero-image);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
 }
 
 .hero-inner {
@@ -26,13 +29,13 @@
   margin: 0 0 var(--space-3);
   font-size: var(--font-size-hero);
   line-height: 1.25;
-  color: var(--color-main);
+  color: var(--color-white); /* 어두운 막 위라 흰 글자 */
 }
 
 .hero-desc {
   margin: 0;
   font-size: var(--font-size-body);
-  color: var(--color-text);
+  color: var(--color-white);
 }
 
 /* CTA 버튼: key visual 영역의 오른쪽 아래.
@@ -79,7 +82,7 @@
 .hero-quick-label {
   margin-right: var(--space-1);
   font-size: var(--font-size-small);
-  color: var(--color-text);
+  color: var(--color-white);
 }
 
 /* 누르기 쉽게 높이 48px */

@@ -32,8 +32,16 @@ function ProductCard({ product, onSelect, liked, onToggleLike }) {
         {liked ? '♥' : '♡'}
       </button>
 
-      {/* 실제 사진 대신 회색 빈 상자 */}
-      <div className="product-card-image" aria-hidden="true">
+      {/* 상품 사진 (1:1). 사진이 없으면 회색 빈 상자만 보인다 */}
+      <div className="product-card-image">
+        {product.image && (
+          <img
+            className="product-card-photo"
+            src={product.image}
+            alt={product.name}
+            loading="lazy"
+          />
+        )}
         {product.stock === 0 && (
           <span className="product-card-soldout">품절</span>
         )}

@@ -47,8 +47,12 @@ function ProductModal({ product, onClose }) {
           ✕
         </button>
 
-        {/* 실제 사진 대신 회색 빈 상자 */}
-        <div className="modal-image" aria-hidden="true"></div>
+        {/* 상품 사진. 사진이 없으면 회색 빈 상자만 보인다 */}
+        <div className="modal-image">
+          {product.image && (
+            <img className="modal-photo" src={product.image} alt={product.name} />
+          )}
+        </div>
 
         <div className="modal-body">
           <p className="modal-category">{product.category}</p>

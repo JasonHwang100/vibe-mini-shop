@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import products from '../data/products.js'
 import Toast from '../components/Toast.jsx'
 import '../styles/Order.css'
@@ -22,6 +23,11 @@ const FIELD_IDS = {
 
 // 연락처 형식: 010-0000-0000
 const PHONE_PATTERN = /^010-\d{4}-\d{4}$/
+
+// 연락처 가운데 4자리를 가린다: 010-1234-5678 -> 010-****-5678
+function maskPhone(phone) {
+  return phone.replace(/^(\d{3})-\d{4}-(\d{4})$/, '$1-****-$2')
+}
 
 // 입력값을 확인해서 칸마다 안내 문구를 돌려준다. 문제없는 칸은 빠진다
 function validate({ name, phone, productId, quantity, address }, product) {
@@ -52,9 +58,12 @@ function validate({ name, phone, productId, quantity, address }, product) {
 }
 
 // 주문하기 화면: 입력 칸 5개(주문자명, 연락처, 상품, 수량, 배송지)와 주문 요약.
-// 주문 버튼을 누르면 입력을 확인하고, 모두 맞으면 완료 toast 를 3초 보여 준 뒤 입력 칸을 비운다.
-// 주문 저장은 아직 없다 (서버가 생긴 뒤에 만든다).
+// 주문 버튼을 누르면 입력을 확인하고, 모두 맞으면 완료 toast 를 3초 보여 주고
+// 입력 칸 대신 주문 내용 요약을 보여 준다.
+// 주문 저장은 아직 없다 (서버가 생긴 뒤에 만든다). 그래서 새로고침하면 다시 빈 입력 칸이 된다.
 function Order() {
+  const navigate = useNavigate()
+
   // 입력 칸 5개. 처음은 모두 빈 칸
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
@@ -73,6 +82,18 @@ function Order() {
   // 3초 타이머 번호. 다시 주문하면 이전 타이머를 지우고 새로 센다
   const toastTimer = useRef(null)
 
+  // 접수된 주문 내용. 있으면 입력 칸 대신 요약을 보여 준다 (저장하지 않으므로 새로고침하면 사라진다)
+  const [placedOrder, setPlacedOrder] = useState(null)
+  // 요약 제목: 요약이 나타나면 커서를 여기로 옮겨 화면 읽기 프로그램이 읽게 한다
+  const doneTitleRef = useRef(null)
+
+  useEffect(() => {
+    if (placedOrder) {
+      window.scrollTo(0, 0)
+      doneTitleRef.current.focus()
+    }
+  }, [placedOrder])
+
   // 화면을 떠나면 남은 타이머를 지운다
   useEffect(() => {
     return () => clearTimeout(toastTimer.current)
@@ -88,14 +109,29 @@ function Order() {
     setErrors({})
   }
 
-  // 완료 toast 를 3초 보여 주고, 사라질 때 입력 칸을 비운다
+  // 완료 toast 를 3초 보여 준다
   function showDoneToast() {
     clearTimeout(toastTimer.current)
     setToastVisible(true)
     toastTimer.current = setTimeout(() => {
       setToastVisible(false)
-      resetForm()
     }, 3000)
+  }
+
+  // '계속 둘러보기': 메인 화면으로 가서 상품 목록 위치로 내려간다
+  function goToProductList() {
+    navigate('/')
+    // 메인 화면이 그려진 뒤에 상품 목록을 찾는다
+    setTimeout(() => {
+      const target = document.getElementById('product-list')
+      if (target) target.scrollIntoView({ behavior: 'smooth' })
+    }, 0)
+  }
+
+  // '새로 주문하기': 요약을 닫고 빈 입력 칸으로 돌아간다 (입력 칸은 접수 때 이미 비웠다)
+  function startNewOrder() {
+    setPlacedOrder(null)
+    window.scrollTo(0, 0)
   }
 
   // 칸을 고치면 그 칸의 안내 문구만 지운다
@@ -122,6 +158,16 @@ function Order() {
       return
     }
 
+    // 주문 내용을 요약용으로 따로 적어 두고, 입력 칸은 비운다
+    setPlacedOrder({
+      name: name.trim(),
+      phone: maskPhone(phone.trim()),
+      productName: product.name,
+      quantity: quantityNumber,
+      total,
+      address: address.trim(),
+    })
+    resetForm()
     showDoneToast()
   }
 
@@ -152,6 +198,72 @@ function Order() {
   // 요약의 - / + 버튼: 1 ~ 재고 사이에서만 바뀐다
   const canMinus = Boolean(product) && quantityNumber > 1
   const canPlus = Boolean(product) && quantityNumber < product.stock
+
+  // 접수된 뒤: 입력 칸, 오른쪽 요약 card, 휴대폰 아래 고정 막대 대신 주문 내용 요약과 버튼 2개
+  if (placedOrder) {
+    return (
+      <main className="order">
+        <div className="order-inner">
+          <section className="order-done" aria-labelledby="order-done-title">
+            <h1
+              id="order-done-title"
+              className="order-title"
+              tabIndex={-1}
+              ref={doneTitleRef}
+            >
+              주문이 접수됐어요
+            </h1>
+
+            <dl className="order-done-list">
+              <div className="order-done-row">
+                <dt>주문자명</dt>
+                <dd>{placedOrder.name}</dd>
+              </div>
+              <div className="order-done-row">
+                <dt>연락처</dt>
+                <dd>{placedOrder.phone}</dd>
+              </div>
+              <div className="order-done-row">
+                <dt>상품</dt>
+                <dd>{placedOrder.productName}</dd>
+              </div>
+              <div className="order-done-row">
+                <dt>수량</dt>
+                <dd>{placedOrder.quantity}개</dd>
+              </div>
+              <div className="order-done-row">
+                <dt>합계</dt>
+                <dd className="order-done-total">{formatWon(placedOrder.total)}</dd>
+              </div>
+              <div className="order-done-row">
+                <dt>배송지</dt>
+                <dd>{placedOrder.address}</dd>
+              </div>
+            </dl>
+
+            <div className="order-done-actions">
+              <button
+                type="button"
+                className="order-done-browse"
+                onClick={goToProductList}
+              >
+                계속 둘러보기
+              </button>
+              <button
+                type="button"
+                className="order-submit"
+                onClick={startNewOrder}
+              >
+                새로 주문하기
+              </button>
+            </div>
+          </section>
+        </div>
+
+        <Toast message="주문이 접수됐어요" visible={toastVisible} />
+      </main>
+    )
+  }
 
   return (
     <main className="order">
@@ -222,11 +334,15 @@ function Order() {
               <p className="order-summary-total">합계 {formatWon(total)}</p>
             </div>
 
-            {/* 주문 버튼: 넓은 화면은 요약 card 안, 휴대폰은 화면 아래 고정 */}
-            <button type="submit" form="order-form" className="order-submit">
-              바로 주문
-              <span className="order-submit-total"> · {formatWon(total)}</span>
-            </button>
+            {/* 주문 버튼: 넓은 화면은 요약 card 안,
+                휴대폰은 화면 폭 전체 막대(왼쪽 합계, 오른쪽 버튼)로 아래 고정 */}
+            <div className="order-bar">
+              <p className="order-bar-total">합계 {formatWon(total)}</p>
+              <button type="submit" form="order-form" className="order-submit">
+                <span className="order-submit-label-wide">바로 주문</span>
+                <span className="order-submit-label-mobile">주문하기</span>
+              </button>
+            </div>
           </aside>
 
           {/* noValidate: 브라우저 대신 우리가 만든 입력 확인(validate)을 쓴다 */}
@@ -283,8 +399,13 @@ function Order() {
                 {...errorProps('productId')}
                 value={productId}
                 onChange={(event) => {
+                  // 상품을 바꾸면 수량은 다시 1부터 (재고가 다른 상품이라 넘칠 수 있어서)
                   setProductId(event.target.value)
-                  clearError('productId')
+                  setQuantity('1')
+                  const next = { ...errors }
+                  delete next.productId
+                  delete next.quantity
+                  setErrors(next)
                 }}
               >
                 <option value="">상품을 골라 주세요</option>
@@ -298,21 +419,48 @@ function Order() {
               {renderError('productId')}
             </div>
 
+            {/* 수량: 상세 modal 과 같은 모양의 - / + 버튼. 상품을 고르기 전에는 둘 다 비활성 */}
             <div className="order-field">
-              <label htmlFor="order-quantity" className="order-label">
+              <span id="order-quantity-label" className="order-label">
                 수량
-              </label>
-              <input
+              </span>
+              <div
                 id="order-quantity"
-                {...errorProps('quantity')}
-                type="number"
-                inputMode="numeric"
-                value={quantity}
-                onChange={(event) => {
-                  setQuantity(event.target.value)
-                  clearError('quantity')
-                }}
-              />
+                className="order-qty-field"
+                role="group"
+                aria-labelledby="order-quantity-label"
+                aria-describedby={errors.quantity ? 'order-quantity-error' : undefined}
+                tabIndex={-1}
+              >
+                <button
+                  type="button"
+                  className="order-qty-button"
+                  aria-label="수량 줄이기"
+                  disabled={!canMinus}
+                  onClick={() => {
+                    setQuantity(String(quantityNumber - 1))
+                    clearError('quantity')
+                  }}
+                >
+                  -
+                </button>
+                <span className="order-qty-number" aria-live="polite">
+                  {quantityNumber}
+                </span>
+                <button
+                  type="button"
+                  className="order-qty-button"
+                  aria-label="수량 늘리기"
+                  disabled={!canPlus}
+                  onClick={() => {
+                    setQuantity(String(quantityNumber + 1))
+                    clearError('quantity')
+                  }}
+                >
+                  +
+                </button>
+              </div>
+              <p className="order-qty-total">합계 {formatWon(total)}</p>
               {renderError('quantity')}
             </div>
 

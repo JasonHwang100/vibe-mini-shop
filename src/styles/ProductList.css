@@ -167,8 +167,18 @@
 .product-card-image {
   position: relative;
   aspect-ratio: 1 / 1;
+  overflow: hidden;
   border-radius: var(--radius-lg);
   background: var(--color-sub);
+}
+
+/* 상품 사진: 1:1 상자를 꽉 채우고 찌그러지지 않게 잘라 맞춘다 (최대 폭 800px) */
+.product-card-photo {
+  display: block;
+  width: 100%;
+  max-width: 800px;
+  height: 100%;
+  object-fit: cover;
 }
 
 .product-card-soldout {

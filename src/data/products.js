@@ -1,9 +1,16 @@
 // 상품 목록 가상 데이터. 상품을 바꾸거나 늘리려면 이 목록만 고치면 된다.
 // id: 상품 번호 / name: 이름 / price: 가격(원)
 // category: 카테고리(생활 / 주방 / 문구 중 하나) / stock: 재고수량(0이면 품절) / description: 설명
+// image: 이미지 주소. 사진이 없으면 빈 문자열('')로 두면 회색 상자가 보인다
+
+// 이미지 폴더 주소: BASE_URL(개발은 /, 배포는 /vibe-mini-shop/) 기준이라 배포 주소에서도 보인다.
+// 파일 이름 규칙: public/images/product-{id}.png
+const IMAGE_DIR = `${import.meta.env.BASE_URL}images/`
+
 const products = [
   {
     id: 1,
+    image: `${IMAGE_DIR}product-1.png`,
     name: '수제 원목 도마',
     price: 28000,
     category: '주방',
@@ -12,6 +19,7 @@ const products = [
   },
   {
     id: 2,
+    image: `${IMAGE_DIR}product-2.png`,
     name: '천연 소이 캔들',
     price: 15000,
     category: '생활',
@@ -20,6 +28,7 @@ const products = [
   },
   {
     id: 3,
+    image: `${IMAGE_DIR}product-3.png`,
     name: '핸드메이드 머그컵',
     price: 18000,
     category: '주방',
@@ -28,6 +37,7 @@ const products = [
   },
   {
     id: 4,
+    image: `${IMAGE_DIR}product-4.png`,
     name: '린넨 에코백',
     price: 22000,
     category: '생활',
@@ -36,6 +46,7 @@ const products = [
   },
   {
     id: 5,
+    image: `${IMAGE_DIR}product-5.png`,
     name: '수제 딸기잼',
     price: 9500,
     category: '주방',
@@ -44,6 +55,7 @@ const products = [
   },
   {
     id: 6,
+    image: `${IMAGE_DIR}product-6.png`,
     name: '손뜨개 코스터 세트',
     price: 12000,
     category: '생활',
@@ -52,6 +64,7 @@ const products = [
   },
   {
     id: 7,
+    image: `${IMAGE_DIR}product-7.png`,
     name: '유기농 허브차 세트',
     price: 16500,
     category: '주방',
@@ -60,6 +73,7 @@ const products = [
   },
   {
     id: 8,
+    image: `${IMAGE_DIR}product-8.png`,
     name: '손바느질 필통 파우치',
     price: 13000,
     category: '문구',
@@ -68,6 +82,7 @@ const products = [
   },
   {
     id: 9,
+    image: `${IMAGE_DIR}product-9.png`,
     name: '수제 엽서 세트',
     price: 6500,
     category: '문구',

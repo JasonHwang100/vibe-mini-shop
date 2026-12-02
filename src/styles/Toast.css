@@ -25,10 +25,13 @@
   overflow-wrap: break-word;
 }
 
-/* 휴대폰(767px 이하): 화면 너비 안에 꽉 차게, 아래 고정 '바로 주문' 버튼 바로 위에 뜬다 */
+/* 휴대폰(767px 이하): 화면 너비 안에 꽉 차게, 아래 고정 막대(주문 화면)와 홈 막대 영역 위에 뜬다.
+   막대가 없는 화면에서는 --order-bar-height 가 없으므로 0 으로 친다 */
 @media (max-width: 767px) {
   .toast-area {
-    bottom: calc(var(--space-3) + var(--tap-size) + var(--space-2));
+    bottom: calc(
+      var(--order-bar-height, 0px) + env(safe-area-inset-bottom, 0px) + var(--space-3)
+    );
   }
 
   .toast {
