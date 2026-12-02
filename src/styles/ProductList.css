@@ -1,0 +1,238 @@
+.product-list {
+  /* 위에 붙어 있는 Header 에 제목이 가려지지 않게 여유를 둔다 */
+  scroll-margin-top: calc(var(--header-height) + var(--top-banner-offset));
+}
+
+.product-list-inner {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: var(--space-6) var(--content-gutter);
+}
+
+.product-list-title {
+  margin: 0 0 var(--space-4);
+  font-size: var(--font-size-title);
+  color: var(--color-text);
+}
+
+.product-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.product-sort {
+  flex-shrink: 0;
+  min-height: var(--tap-size);
+  padding: var(--space-2) var(--space-3);
+  border: 2px solid var(--color-sub);
+  border-radius: var(--radius-sm);
+  background: var(--color-white);
+  font-size: var(--font-size-body);
+  color: var(--color-text);
+}
+
+.product-search {
+  position: relative;
+  width: 320px;
+  margin-bottom: var(--space-3);
+}
+
+/* 휴대폰(767px 이하)에서는 검색창이 가로 전체를 쓴다 */
+@media (max-width: 767px) {
+  .product-search {
+    width: 100%;
+  }
+}
+
+.product-count {
+  margin: 0 0 var(--space-2);
+  font-size: var(--font-size-small);
+  color: var(--color-text);
+}
+
+.product-search-input {
+  width: 100%;
+  height: 56px;
+  /* 오른쪽 x 버튼과 글자가 겹치지 않게 오른쪽 여백을 더 둔다 */
+  padding: 0 var(--space-5) 0 var(--space-3);
+  border: 2px solid var(--color-sub);
+  border-radius: var(--radius-sm);
+  background: var(--color-white);
+  font: inherit;
+  font-size: var(--font-size-body);
+  color: var(--color-text);
+}
+
+.product-search-input:focus {
+  outline: none;
+  border-color: var(--color-main);
+}
+
+.product-search-clear {
+  position: absolute;
+  top: 50%;
+  right: var(--space-1);
+  transform: translateY(-50%);
+  width: var(--tap-size);
+  height: var(--tap-size);
+  border: none;
+  background: none;
+  font-size: var(--font-size-title);
+  line-height: 1;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.product-search-clear:hover {
+  color: var(--color-main);
+}
+
+.product-tabs {
+  display: flex;
+  gap: var(--space-2);
+  min-width: 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.product-tab {
+  min-height: var(--tap-size);
+  padding: var(--space-2) var(--space-3);
+  border: 2px solid var(--color-sub);
+  border-radius: var(--radius-sm);
+  background: var(--color-white);
+  font-size: var(--font-size-body);
+  color: var(--color-text);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.product-tab:hover {
+  border-color: var(--color-main);
+  color: var(--color-main);
+}
+
+.product-tab-active,
+.product-tab-active:hover {
+  border-color: var(--color-main);
+  background: var(--color-main);
+  color: var(--color-white);
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-4);
+}
+
+.product-card {
+  position: relative;
+  padding: var(--space-3);
+  border: 1px solid var(--color-sub);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--color-bg);
+  box-shadow: var(--shadow-none);
+  cursor: pointer;
+}
+
+/* 하트: card 안쪽 여백만큼 들어온, 이미지의 오른쪽 위 모서리에 둔다 */
+.product-card-like {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+  z-index: 1;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-white);
+  font-size: var(--font-size-body);
+  line-height: 1;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.product-card-like:hover {
+  color: var(--color-main);
+}
+
+.product-card-like.is-liked {
+  color: var(--color-main);
+}
+
+.product-card-image {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-lg);
+  background: var(--color-sub);
+}
+
+.product-card-soldout {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-round);
+  background: var(--color-accent);
+  font-size: var(--font-size-small);
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.product-empty {
+  padding: var(--space-5) 0;
+  text-align: center;
+  font-size: var(--font-size-body);
+  color: var(--color-text);
+}
+
+.product-card-body {
+  /* 좌우·아래 여백은 card 의 padding 이 이미 있으므로 이미지와의 간격만 둔다 */
+  padding: var(--space-3) 0 0;
+}
+
+.product-card-name {
+  margin: 0 0 var(--space-2);
+  font-size: var(--font-size-body);
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.product-card-price {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-title-weight);
+  color: var(--color-main);
+}
+
+/* 태블릿(768~1023px): 2열 */
+@media (max-width: 1023px) {
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* 모바일(767px 이하): 1열 */
+@media (max-width: 767px) {
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  /* 모바일: 탭 아래 줄, 오른쪽 끝에 정렬 상자 */
+  .product-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-3);
+  }
+
+  .product-sort {
+    align-self: flex-end;
+  }
+}

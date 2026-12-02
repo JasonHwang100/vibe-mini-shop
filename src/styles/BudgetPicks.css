@@ -1,0 +1,51 @@
+.budget-picks-inner {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: var(--space-5) var(--content-gutter) 0;
+}
+
+.budget-picks-title {
+  margin: 0 0 var(--space-3);
+  font-size: var(--font-size-title);
+  color: var(--color-text);
+}
+
+/* 가로 한 줄: 넘치면 옆으로 밀어서 본다 (휴대폰에서는 손가락으로 민다) */
+.budget-picks-list {
+  display: flex;
+  gap: var(--space-3);
+  overflow-x: auto;
+  /* 그림자가 잘리지 않고, 스크롤 줄이 card 와 붙지 않게 아래 여백 */
+  padding: var(--space-1) var(--space-1) var(--space-3);
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* 작은 card: 폭을 고정해서 줄어들지 않게 한다 */
+.budget-picks-item {
+  flex: 0 0 160px;
+  scroll-snap-align: start;
+}
+
+/* 아래 상품 목록과 같은 card 를 쓰되, 안쪽 여백과 글자만 작게 한다 */
+.budget-picks-item .product-card {
+  padding: var(--space-2);
+}
+
+.budget-picks-item .product-card-like {
+  top: var(--space-3);
+  right: var(--space-3);
+}
+
+.budget-picks-item .product-card-body {
+  padding: var(--space-2) 0 0;
+}
+
+.budget-picks-item .product-card-name {
+  margin: 0 0 var(--space-1);
+  font-size: var(--font-size-small);
+}
+
+.budget-picks-item .product-card-price {
+  font-size: var(--font-size-small);
+}
